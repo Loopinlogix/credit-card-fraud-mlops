@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import pandas as pd
 import joblib
+from pathlib import Path
 
 app = FastAPI(
     title="Credit Card Fraud Detection API",
@@ -9,7 +10,14 @@ app = FastAPI(
 )
 
 # Load model
-model = joblib.load("model/xgb_model.pkl")
+ 
+MODEL_PATH = "model/xgb_model.pkl"
+ 
+if Path(MODEL_PATH).exists():
+    model = joblib.load(MODEL_PATH)
+else:
+    model = None
+
 
 # Input schema
 class Transaction(BaseModel):
@@ -52,6 +60,11 @@ def home():
 
 @app.post("/predict")
 def predict(transaction: Transaction):
+
+    if model is None:
+        return {
+            "error": "Model file not available"
+        }
 
     data = pd.DataFrame([transaction.dict()])
 
