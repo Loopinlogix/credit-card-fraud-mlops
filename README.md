@@ -52,5 +52,6 @@ Docker Compose
 GitHub Actions
 Scikit-Learn
 SMOTE
-Author
-Crystal MacNeil
+
+
+Author: Crystal MacNeil
