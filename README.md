@@ -1,5 +1,7 @@
 Credit Card Fraud Detection MLOps Project
+
 Project Overview
+
 This project implements an end-to-end MLOps pipeline for detecting fraudulent credit card transactions using XGBoost. The solution includes data preprocessing, model training, API deployment with FastAPI, Docker containerization, and CI/CD using GitHub Actions.
 
 Dataset Instructions
